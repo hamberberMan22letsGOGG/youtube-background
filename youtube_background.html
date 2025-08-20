@@ -1,0 +1,78 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>YouTube Background Player</title>
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: black;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  #videoFrame {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: -1;
+  }
+  #controls {
+    z-index: 1;
+    position: relative;
+    margin-top: 20px;
+    background: rgba(0,0,0,0.5);
+    padding: 10px;
+    border-radius: 5px;
+  }
+  input {
+    width: 400px;
+    padding: 5px;
+  }
+  button {
+    padding: 5px 10px;
+  }
+</style>
+</head>
+<body>
+
+
+<div id="controls">
+  <input type="text" id="youtubeURL" placeholder="Paste YouTube URL here">
+  <button onclick="loadVideo()">Play Video</button>
+</div>
+
+
+<iframe id="videoFrame" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+
+
+<script>
+function getVideoID(url) {
+  const regex = /(?:v=|\/embed\/|\.be\/)([a-zA-Z0-9_-]{11})/;
+  const match = url.match(regex);
+  return match ? match[1] : null;
+}
+
+
+function loadVideo() {
+  const url = document.getElementById('youtubeURL').value.trim();
+  const videoID = getVideoID(url);
+  if(videoID) {
+    const iframe = document.getElementById('videoFrame');
+    iframe.src = `https://www.youtube.com/embed/${videoID}?autoplay=1&loop=1&playlist=${videoID}&mute=0`;
+    document.getElementById('controls').style.display = 'none'; // hide input box
+  } else {
+    alert("Invalid YouTube URL");
+  }
+}
+</script>
+
+
+</body>
+</html>
